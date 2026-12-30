@@ -1,32 +1,52 @@
 import fs from "node:fs/promises";
-const filePath = "data.txt";
+import { fileURLToPath } from "node:url";
 
-async function createFile(content)  {
-    try{
-        await fs.writeFile(filePath , content , "utf8");
-        console.log("File Created Successfully!");
-    }catch(err){
-        console.error("Error created file: ", err);
+const filePath = fileURLToPath(new URL("./data.txt", import.meta.url));
+
+// Create a file
+async function createFile(content) {
+    try {
+        await fs.writeFile(filePath, content, "utf8");
+        console.log("File created successfully!");
+    } catch (err) {
+        console.error("Error creating file:", err.message);
     }
 }
 
-async function readFile()  {
-    try{
-        const data = await fs.readFile(filePath , "utf8");
-        console.log("File Content : \n" , data);
+// Read a file
+async function readFile() {
+    try {
+        const data = await fs.readFile(filePath, "utf8");
+        console.log("File Content:\n", data);
         return data;
-    }catch(err){
-    console.log("error");
+    } catch (err) {
+        console.error("Error reading file:", err.message);
     }
 }
 
-
-async function appendFile( content)  {
-    const data = await fs.appendFile(filePath , content , "utf8");
-    console.log("File content : \n")
+// Append content to a file
+async function appendFile(content) {
+    try {
+        await fs.appendFile(filePath, content, "utf8");
+        console.log("Content appended successfully!");
+    } catch (err) {
+        console.error("Error appending file:", err.message);
+    }
 }
-function deleteFile()  {
 
+// Delete a file
+async function deleteFile() {
+    try {
+        await fs.unlink(filePath);
+        console.log("File deleted successfully!");
+    } catch (err) {
+        console.error("Error deleting file:", err.message);
+    }
 }
-await createFile("WelCome to backend");
+
+// Execute file operations
+await createFile("Welcome to Backend!");
+await readFile();
+
+await appendFile("\nLearning Node.js File System.");
 await readFile();
